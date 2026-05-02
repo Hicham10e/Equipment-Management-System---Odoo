@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Category -->
+        <record id="module_category_equipment" model="ir.module.category">
+            <field name="name">Equipment</field>
+            <field name="description">Helps you manage your equipment.</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- Equipment User Group -->
+        <record id="group_equipment_user" model="res.groups">
+            <field name="name">Equipment User</field>
+            <field name="category_id" ref="module_category_equipment"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Can read, create, edit assignments, but cannot delete.</field>
+        </record>
+
+        <!-- Equipment Manager Group -->
+        <record id="group_equipment_manager" model="res.groups">
+            <field name="name">Equipment Manager</field>
+            <field name="category_id" ref="module_category_equipment"/>
+            <field name="implied_ids" eval="[(4, ref('group_equipment_user'))]"/>
+            <field name="comment">Full permissions including delete and settings.</field>
+        </record>
+        
+        <!-- Disable old multi-company rule -->
+        <record id="equipment_comp_rule" model="ir.rule">
+            <field name="name">Equipment multi-company</field>
+            <field name="model_id" ref="model_equipment_management_equipment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="active" eval="False"/>
+        </record>
+        
+        <!-- Manager Full Access Rule for Assignments -->
+        <record id="assignment_manager_full_access_rule" model="ir.rule">
+            <field name="name">Manager can see and update all assignments</field>
+            <field name="model_id" ref="model_equipment_management_assignment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_equipment_manager'))]"/>
+        </record>
+
+        <!-- Manager Full Access Rule for Equipment -->
+        <record id="equipment_manager_full_access_rule" model="ir.rule">
+            <field name="name">Manager can see and update all equipment</field>
+            <field name="model_id" ref="model_equipment_management_equipment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_equipment_manager'))]"/>
+        </record>
+        <!-- User Full Access Rule for Assignments -->
+        <record id="assignment_user_full_access_rule" model="ir.rule">
+            <field name="name">User can see and update all assignments</field>
+            <field name="model_id" ref="model_equipment_management_assignment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_equipment_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+    </data>
+</odoo>

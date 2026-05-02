@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_equipment_user,equipment.management.equipment.user,model_equipment_management_equipment,group_equipment_user,1,0,0,0
+access_equipment_manager,equipment.management.equipment.manager,model_equipment_management_equipment,group_equipment_manager,1,1,1,1
+access_assignment_user,equipment.management.assignment.user,model_equipment_management_assignment,group_equipment_user,1,0,1,0
+access_assignment_manager,equipment.management.assignment.manager,model_equipment_management_assignment,group_equipment_manager,1,1,1,1

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_employee_form_equipment" model="ir.ui.view">
+            <field name="name">hr.employee.form.equipment</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Equipment" name="equipment">
+                        <group string="Current Equipment">
+                            <field name="current_equipment_ids" nolabel="1" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="serial_number"/>
+                                    <field name="category"/>
+                                    <field name="status" widget="badge" decoration-info="status == 'assigned'"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <group string="Assignment History">
+                            <field name="assignment_history_ids" nolabel="1" readonly="1">
+                                <tree>
+                                    <field name="equipment_id"/>
+                                    <field name="assignment_date"/>
+                                    <field name="return_date"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'active'" decoration-muted="state == 'returned'"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+        
+        <record id="action_employees_with_equipment" model="ir.actions.act_window">
+            <field name="name">Employees with Equipment</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('current_equipment_ids', '!=', False)]</field>
+            <field name="groups_id" eval="[(4, ref('equipment_management.group_equipment_manager'))]"/>
+        </record>
+    </data>
+</odoo>

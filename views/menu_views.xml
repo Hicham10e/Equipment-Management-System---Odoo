@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Top Menu Items -->
+        <menuitem id="menu_equipment_root" 
+                  name="Equipment Management" 
+                  sequence="50"/>
+
+        <!-- Submenus -->
+        <menuitem id="menu_equipment_main" 
+                  name="Equipment" 
+                  parent="menu_equipment_root" 
+                  action="action_equipment" 
+                  sequence="10"/>
+
+        <menuitem id="menu_equipment_assignment" 
+                  name="Assignments History" 
+                  parent="menu_equipment_root" 
+                  action="action_equipment_assignment" 
+                  sequence="20"/>
+
+        <menuitem id="menu_employees_with_equipment" 
+                  name="Employees with Equipment" 
+                  parent="menu_equipment_root" 
+                  action="action_employees_with_equipment" 
+                  groups="equipment_management.group_equipment_manager"
+                  sequence="30"/>
+
+        <!-- Action Reporting -->
+        <record id="action_equipment_reporting" model="ir.actions.act_window">
+            <field name="name">Equipment Reporting</field>
+            <field name="res_model">equipment.management.assignment</field>
+            <field name="view_mode">graph,pivot</field>
+            <field name="search_view_id" ref="view_equipment_assignment_search"/>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                No assignments found!
+              </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_equipment_reporting" 
+                  name="Reporting" 
+                  parent="menu_equipment_root" 
+                  action="action_equipment_reporting" 
+                  groups="equipment_management.group_equipment_manager"
+                  sequence="40"/>
+    </data>
+</odoo>
